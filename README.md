@@ -37,7 +37,7 @@
 
 ```
 肥鱼玄玄.html           # 单文件成品（外壳 + 三模块 + 23 工具，离线可用）
-肥鱼玄玄.apk            # 安卓版（WebView 封装，versionCode 3 / versionName 2.0）
+肥鱼玄玄.apk            # 安卓版（WebView 封装，versionCode 4 / versionName 2.01）
 肥鱼玄玄-测试/          # 外壳源码、提示词工具核心、组装脚本与全部自动化测试（含三个模块的独立版 HTML 正本）
 肥鱼玄玄-安卓版/        # APK 构建工程（aapt2 + javac + d8 + apksigner 一键脚本）
 肥鱼玄玄-桌面版/        # Windows 桌面版工程（.NET 8 WinForms + WebView2）

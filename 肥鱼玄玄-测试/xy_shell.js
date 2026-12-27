@@ -4,7 +4,7 @@
 
   var PT = window.PTCore;
   var P = window.FYPeople;
-  var APP_VERSION = '2.0';
+  var APP_VERSION = '2.01';
   var REF_NOTE = '只做历法/星象计算与提示词整理，不预测吉凶，也不替代专业意见。占星、八字、塔罗等均非科学预测，仅供文化研究与自我反思参考；现实中的选择请结合自身处境、专业意见与实际行动。';
 
   var frame = document.getElementById('xy-frame');

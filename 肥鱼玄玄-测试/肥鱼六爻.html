@@ -1316,6 +1316,34 @@ main { flex: 1; padding: 16px 16px calc(72px + env(safe-area-inset-bottom)); wid
     return out.join('\n');
   }
 
+  // 互卦：本卦二、三、四爻为下卦，三、四、五爻为上卦
+  function mutualHexagram(bits) {
+    return hexagramFromBits([bits[1], bits[2], bits[3], bits[2], bits[3], bits[4]]);
+  }
+
+  // 排卦结果：本卦 / 变卦 / 互卦 / 动爻 / 六爻阴阳，写进提示词供解卦 AI 直接采用
+  function hexagramPromptSection(r) {
+    var out = [];
+    out.push('【排卦结果】（工具已排好，请直接采用，不要重排、不要重摇）');
+    out.push('本卦：' + r.ben.name + '（上' + r.ben.upper.name + ' · 下' + r.ben.lower.name + '）');
+    out.push('变卦：' + r.bian.name + '（上' + r.bian.upper.name + ' · 下' + r.bian.lower.name + '）');
+    var hu = mutualHexagram(r.ben.bits);
+    out.push('互卦：' + hu.name + '（上' + hu.upper.name + ' · 下' + hu.lower.name + '）');
+    if (r.hasMoving) {
+      out.push('动爻：' + r.moving.map(function (i) {
+        var info = r.infos[i];
+        return LINE_NAMES[i] + '（' + info.type + ' ' + info.mark + ' → 变' + (info.yang ? '阴' : '阳') + '）';
+      }).join('、'));
+    } else {
+      out.push('动爻：无动爻（之卦同本卦）');
+    }
+    out.push('六爻（由初爻到上爻，阳=━━━ 阴=━ ━）：');
+    r.infos.forEach(function (info, i) {
+      out.push('  ' + LINE_NAMES[i] + '：' + (info.yang ? '阳' : '阴') + '（' + info.type + (info.moving ? ' ' + info.mark + ' 动 → 变' + (info.yang ? '阴' : '阳') : '') + '）');
+    });
+    return out.join('\n');
+  }
+
   function buildPromptText(rec) {
     var r = getReading(rec);
     var m = normalizeMeta(rec.meta);
@@ -1361,30 +1389,31 @@ main { flex: 1; padding: 16px 16px calc(72px + env(safe-area-inset-bottom)); wid
         '起卦方式：时间卦（按起卦时间起）\n' +
         '取卦规则：年支数+农历月+农历日 → 上卦（÷8取余，0作8）；年支数+农历月+农历日+时支数 → 下卦（÷8取余，0作8）与动爻（÷6取余，0作6）。八卦数：乾1、兑2、离3、震4、巽5、坎6、艮7、坤8。\n' +
         '起卦时间：公历 ' + formatCnDateTime(rec.createdAt) + '（北京时间 UTC+8）；农历 ' + td.lunarYearGanZhi + '年 ' + td.lunarMonthName + td.lunarDayName + ' ' + td.hourBranchName + '时。\n' +
-        '计算：年支 ' + td.yearBranchName + '(' + td.yearBranchNum + ') + 月 ' + td.lunarMonth + ' + 日 ' + td.lunarDay + ' = ' + td.sum1 + ' → 上卦 ' + td.upperNum + '(' + td.upperName + ')；' + td.sum1 + ' + 时支 ' + td.hourBranchName + '(' + td.hourBranchNum + ') = ' + td.sum2 + ' → 下卦 ' + td.lowerNum + '(' + td.lowerName + ')、动爻 ' + td.movingNum + '(' + LINE_NAMES[td.movingNum - 1] + ')。\n' +
-        '排卦结果（供核对）：本卦 ' + r.ben.name + '；变卦 ' + r.bian.name + '；' + (r.hasMoving ? '动爻 ' + r.movingNames.join('、') : '无动爻') + '。';
+        '计算：年支 ' + td.yearBranchName + '(' + td.yearBranchNum + ') + 月 ' + td.lunarMonth + ' + 日 ' + td.lunarDay + ' = ' + td.sum1 + ' → 上卦 ' + td.upperNum + '(' + td.upperName + ')；' + td.sum1 + ' + 时支 ' + td.hourBranchName + '(' + td.hourBranchNum + ') = ' + td.sum2 + ' → 下卦 ' + td.lowerNum + '(' + td.lowerName + ')、动爻 ' + td.movingNum + '(' + LINE_NAMES[td.movingNum - 1] + ')。\n\n' +
+        hexagramPromptSection(r);
     } else if (method === 'number' && r.numberDetail) {
       var nd = r.numberDetail;
       methodSection = '【起卦方式与摇卦结果】\n' +
         '起卦方式：数字卦（三个数字）\n' +
         '三个数字：' + nd.numbers.join('、') + '\n' +
         '取卦规则：第一个数 ÷8 取余为上卦（0作8）；第二个数 ÷8 取余为下卦（0作8）；第三个数 ÷6 取余为动爻（0作6）。八卦数：乾1、兑2、离3、震4、巽5、坎6、艮7、坤8。\n' +
-        '计算：' + nd.numbers[0] + ' → 上卦 ' + nd.upperNum + '(' + nd.upperName + ')；' + nd.numbers[1] + ' → 下卦 ' + nd.lowerNum + '(' + nd.lowerName + ')；' + nd.numbers[2] + ' → 动爻 ' + nd.movingNum + '(' + LINE_NAMES[nd.movingNum - 1] + ')。\n' +
-        '排卦结果（供核对）：本卦 ' + r.ben.name + '；变卦 ' + r.bian.name + '；' + (r.hasMoving ? '动爻 ' + r.movingNames.join('、') : '无动爻') + '。';
+        '计算：' + nd.numbers[0] + ' → 上卦 ' + nd.upperNum + '(' + nd.upperName + ')；' + nd.numbers[1] + ' → 下卦 ' + nd.lowerNum + '(' + nd.lowerName + ')；' + nd.numbers[2] + ' → 动爻 ' + nd.movingNum + '(' + LINE_NAMES[nd.movingNum - 1] + ')。\n\n' +
+        hexagramPromptSection(r);
     } else if (method === 'other') {
       methodSection = '【起卦方式与摇卦结果】\n' +
         '起卦方式：其他（' + (rec.otherText || '______') + '）\n' +
         '每爻结果（由初爻到上爻）：' + r.infos.map(function (info, i) { return LINE_NAMES[i] + info.type + (info.zheng != null ? '(' + info.zheng + '正' + info.fan + '反)' : ''); }).join('；') + '\n' +
-        '正反口径：' + MODE_LABELS[rec.mode] + '\n' +
-        '排卦结果（供核对）：本卦 ' + r.ben.name + '；变卦 ' + r.bian.name + '；' + (r.hasMoving ? '动爻 ' + r.movingNames.join('、') : '无动爻') + '。';
+        '正反口径：' + MODE_LABELS[rec.mode] + '\n\n' +
+        hexagramPromptSection(r);
     } else {
       var modeLine = rec.mode === 'A'
         ? '正反口径：A 正=字面(阴)、反=背面(阳)'
-        : '正反口径：B 正=背面(阳)、反=字面(阴)\n请先换算（1背2字=少阳7，2背1字=少阴8，3背=老阳9，3字=老阴6）再排卦。';
+        : '正反口径：B 正=背面(阳)、反=字面(阴)（换算：1背2字=少阳7，2背1字=少阴8，3背=老阳9，3字=老阴6；工具已按此换算并排好卦）';
       methodSection = '【起卦方式与摇卦结果】\n' +
         '起卦方式：金钱卦（3枚铜钱摇6次，自下而上记）\n' +
         '每爻正反次数（由初爻到上爻）：' + counts + '\n' +
-        modeLine;
+        modeLine + '\n\n' +
+        hexagramPromptSection(r);
     }
     return '你是一位严谨的六爻解卦师。请只依据我提供的信息起卦、装卦、解卦；缺失项按“未提供”处理，不编造、不反复追问（缺排卦必需信息时只指出缺哪项并停下）。全文中文，先给结论再给依据；若所问之事太笼统，先提醒我改成一件具体事。\n' +
       '\n' +
@@ -1411,7 +1440,7 @@ main { flex: 1; padding: 16px 16px calc(72px + env(safe-area-inset-bottom)); wid
       focusLine + '\n' +
       '\n' +
       '请按以下顺序解卦，卦理要落到具体爻位：\n' +
-      '1. 起卦核对与排卦：写明起卦法；排出本卦、变卦、互卦、动爻（变卦由动爻阴阳翻转）；按初爻→上爻标清。金钱卦严格用我给的六爻，不重摇、不随机；时间卦/数字卦按我给的规则核对取卦与动爻。\n' +
+      '1. 起卦核对与排卦：写明起卦法；本卦、变卦、互卦、动爻与六爻阴阳已由工具排好（见上方【排卦结果】），直接采用，不要重排、不要重摇、不要随机；如你认为与六爻明细不符，先指出再继续。\n' +
       '2. 装卦：列装卦表：六神、纳甲、六亲、伏神、本卦爻画、世应、动爻、变卦爻画及纳甲六亲。写明月建、日辰、旬空；标各爻旺衰、月破/日破、空亡、入墓等；动爻标化爻及回头生克、化进退、化空破墓、合冲等关系。\n' +
       '3. 取用神与分析：取何六亲为用神及理由，兼看世爻（自己）、应爻（对方/环境）。判断用神是否有力、是否伏藏、空破墓绝；查原神是否动来生、忌神是否动来克，及仇神、合冲刑害、三合局、六冲六合、反吟伏吟。用神两现或卦象矛盾时，说明取舍与不确定处。\n' +
       '4. 吉凶与应期：先给一个主要倾向（有利/偏有利/中平/偏不利/不利）和把握度（高/中/低）；再给应期范围与触发条件（如“出空后”“逢合或逢冲的月日”“事情节点前后”）。只给相对区间和条件，不给绝对日期；推不出就直说。卦名卦辞只作旁证，不压过爻象。\n' +
@@ -3495,6 +3524,8 @@ main { flex: 1; padding: 16px 16px calc(72px + env(safe-area-inset-bottom)); wid
     computeReading: computeReading,
     buildRecordText: buildRecordText,
     buildPromptText: buildPromptText,
+    mutualHexagram: mutualHexagram,
+    hexagramPromptSection: hexagramPromptSection,
     normalizeMeta: normalizeMeta,
     normalizeAsker: normalizeAsker,
     normalizeAskerProfile: normalizeAskerProfile,

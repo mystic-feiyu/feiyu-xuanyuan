@@ -3,7 +3,7 @@
 `肥鱼玄玄.apk` 是一个纯离线 WebView 应用：把同一份 `assets/index.html`（与根目录 `肥鱼玄玄.html` 内容一致）装进 WebView，首页可进入「肥鱼六爻」「肥鱼择日」「肥鱼星盘」三个内置模块与 23 个提示词工具（共 27 个功能），右下角「记录」是互通的人物库；数据保存在应用自己的 localStorage，不申请任何权限、不联网。
 
 - 包名：`com.feiyu.xuanyuan`
-- 版本：2.0（versionCode 3）
+- 版本：2.01（versionCode 4）
 - 最低系统：Android 7.0（API 24）；targetSdk 36（Android 16），可在 Android 17 上运行
 - 大小：约 930KB
 
