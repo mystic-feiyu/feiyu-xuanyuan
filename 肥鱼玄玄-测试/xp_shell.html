@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!-- 肥鱼星盘 · 单文件离线本命盘排盘与解读提示词工具；图标与鲸鱼娘形象素材来自开源仓库 TreapGoGo/deepseek-whale-girl（鲸鱼娘开源资产库） -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3eee2">
+<title>肥鱼星盘</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,__FAVICON__">
+<style>
+/*__CSS__*/
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true"></div>
+      <div>
+        <h1>肥鱼星盘</h1>
+        <p>现代心理占星 · 本命盘解读</p>
+      </div>
+    </div>
+    <button class="mode-pill" data-action="info" aria-label="计算口径与说明">说明</button>
+  </header>
+  <main id="main"></main>
+  <nav class="tabbar" aria-label="主导航">
+    <div class="tabbar-inner">
+      <button class="tab-btn" data-action="tab" data-tab="chart" id="tab-chart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3"/></svg>
+        <span>排盘</span>
+      </button>
+      <button class="tab-btn" data-action="tab" data-tab="history" id="tab-history">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+        <span>历史</span>
+      </button>
+    </div>
+  </nav>
+</div>
+<div id="modal-root"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<noscript><div style="padding:24px;text-align:center">请启用 JavaScript 后使用本工具。</div></noscript>
+<script>
+/*__JS__*/
+</script>
+</body>
+</html>

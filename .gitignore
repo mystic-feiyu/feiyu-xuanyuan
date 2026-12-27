@@ -1,0 +1,14 @@
+# 构建产物与大文件
+*.exe
+*.7z
+node_modules/
+肥鱼玄玄-测试/shots/
+肥鱼玄玄-测试/shots-*/
+肥鱼玄玄-安卓版/build/
+肥鱼玄玄-桌面版/publish/
+肥鱼玄玄-桌面版/bin/
+肥鱼玄玄-桌面版/obj/
+
+# 签名密钥与密码（仅本地保存，不入库）
+肥鱼玄玄-安卓版/xuanyuan.keystore
+肥鱼玄玄-安卓版/keystore-本地.txt

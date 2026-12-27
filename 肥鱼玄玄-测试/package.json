@@ -1,0 +1,14 @@
+{
+  "name": "feiyu-xuanyuan-tests",
+  "private": true,
+  "description": "肥鱼玄玄 · 外壳源码、组装脚本与 Playwright 界面测试",
+  "scripts": {
+    "build": "node xy_build.js",
+    "test": "node pt_privacy_test.mjs && node xy_test.mjs && node ly_people_test.mjs && node zr_people_test.mjs && node xp_test.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1",
+    "astronomy-engine": "2.1.19",
+    "lunar-javascript": "1.7.9"
+  }
+}

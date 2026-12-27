@@ -1,0 +1,107 @@
+/* ---------- 肥鱼星盘 · 页面样式（复用六爻基础样式） ---------- */
+#app { max-width: 640px; }
+.tabbar-inner { max-width: 640px; }
+
+.xp-card {
+  background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 14px; margin-bottom: 12px; box-shadow: var(--shadow);
+}
+.xp-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.xp-card-head h3 { margin: 0; font-family: var(--serif); font-size: 17px; letter-spacing: .06em; }
+.xp-card-head span { font-size: 11px; color: var(--ink-3); }
+.xp-sec-head { margin: 18px 2px 8px; }
+
+.xp-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; min-width: 0; }
+.xp-field:last-child { margin-bottom: 0; }
+.xp-label { font-size: 12px; color: var(--ink-3); letter-spacing: .04em; }
+.xp-input, .xp-select {
+  width: 100%; min-width: 0; min-height: 44px; border: 1px solid var(--line); border-radius: 9px;
+  background: #fffdf8; padding: 8px 10px; font-size: 16px; color: var(--ink);
+}
+.xp-input::placeholder { color: var(--ink-3); opacity: .7; }
+.xp-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.xp-row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.xp-seg { display: flex; gap: 6px; }
+.xp-seg-btn {
+  flex: 1; min-height: 44px; border-radius: 9px; border: 1px solid var(--line);
+  background: #fffdf8; color: var(--ink-2); font-size: 13px; padding: 0 4px;
+}
+.xp-seg-btn.active { border-color: var(--ocean); background: var(--ocean-soft); color: var(--ocean-ink); font-weight: 700; }
+.xp-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.xp-chip {
+  min-height: 44px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line);
+  background: #fffdf8; color: var(--ink-2); font-size: 13px;
+}
+.xp-chip.active { border-color: var(--ocean); background: var(--ocean-soft); color: var(--ocean-ink); font-weight: 700; }
+.xp-hint { margin: 0; font-size: 11px; color: var(--ink-3); line-height: 1.65; }
+.xp-preview {
+  margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--paper-3);
+  font-size: 12px; color: var(--ink-2); line-height: 1.7; min-height: 44px;
+}
+.xp-preview b { font-family: var(--serif); font-size: 15px; letter-spacing: .04em; color: var(--ink); }
+.xp-preview .xp-err { color: var(--cinnabar); }
+.xp-submit { width: 100%; margin-top: 2px; }
+
+.xp-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+.xp-actions .btn.wide { grid-column: 1 / -1; }
+
+.xp-summary-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.xp-summary-top .xp-name { font-family: var(--serif); font-size: 20px; font-weight: 700; letter-spacing: .06em; margin-right: 2px; }
+.xp-summary-line { font-size: 13px; color: var(--ink-2); line-height: 1.75; word-break: break-word; }
+.xp-summary-line b { color: var(--ink); }
+
+.xp-notes { margin: 0; padding: 0; list-style: none; }
+.xp-notes li { position: relative; padding-left: 14px; font-size: 12px; line-height: 1.75; color: var(--ink-2); word-break: break-word; }
+.xp-notes li::before { content: "·"; position: absolute; left: 2px; color: var(--ocean); font-weight: 700; }
+.xp-notes li.warn { color: var(--cinnabar); }
+.xp-notes li.warn::before { color: var(--cinnabar); }
+
+.xp-table { display: flex; flex-direction: column; }
+.xp-row {
+  display: grid; grid-template-columns: 62px 1fr 52px 20px; align-items: center; gap: 6px;
+  padding: 7px 0; border-top: 1px dashed var(--line-2); font-size: 13px; color: var(--ink-2);
+}
+.xp-row:first-child { border-top: 0; }
+.xp-row .xp-pname { font-weight: 700; color: var(--ink); }
+.xp-row .xp-psign { font-variant-numeric: tabular-nums; }
+.xp-row .xp-phouse { color: var(--ink-3); font-size: 12px; text-align: right; }
+.xp-row .xp-pretro { color: var(--cinnabar); font-size: 11px; font-weight: 700; text-align: center; }
+.xp-row.node { color: var(--ink-3); }
+.xp-angles { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line-2); font-size: 13px; color: var(--ink-2); line-height: 1.7; }
+.xp-angles b { color: var(--ink); }
+
+.xp-aspect-list { display: flex; flex-direction: column; }
+.xp-aspect {
+  display: grid; grid-template-columns: 1fr auto 1fr 46px; align-items: center; gap: 6px;
+  padding: 6px 0; border-top: 1px dashed var(--line-2); font-size: 13px; color: var(--ink-2);
+}
+.xp-aspect:first-child { border-top: 0; }
+.xp-aspect .xp-a-left { text-align: right; }
+.xp-aspect .xp-a-name { font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+.xp-aspect.hard .xp-a-name { background: var(--cinnabar-soft); color: var(--cinnabar); }
+.xp-aspect.soft .xp-a-name { background: var(--ocean-soft); color: var(--ocean-ink); }
+.xp-aspect.neutral .xp-a-name { background: #f3e6c8; color: #7a5a1e; }
+.xp-aspect .xp-orb { text-align: right; font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.xp-aspect.tight .xp-orb { color: var(--ocean); font-weight: 700; }
+
+.xp-bars { display: flex; flex-direction: column; gap: 8px; }
+.xp-bar-row { display: grid; grid-template-columns: 40px 1fr 24px; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-2); }
+.xp-bar-track { display: block; height: 8px; border-radius: 999px; background: var(--paper-3); overflow: hidden; }
+.xp-bar-fill { display: block; height: 100%; border-radius: 999px; background: var(--ocean); }
+.xp-bar-fill.alt { background: var(--gold); }
+.xp-bar-num { text-align: right; font-variant-numeric: tabular-nums; }
+
+.xp-alt { border-color: rgba(168, 135, 79, .5); }
+.xp-alt .xp-card-head h3 { color: var(--gold); }
+
+.xp-footnote { text-align: left; font-size: 11px; color: var(--ink-3); line-height: 1.75; padding: 4px 2px 8px; }
+.xp-info-sec { margin-bottom: 12px; }
+.xp-info-sec h3 { margin: 0 0 4px; font-family: var(--serif); font-size: 15px; letter-spacing: .04em; color: var(--ocean-ink); }
+.xp-info-sec p { margin: 0; font-size: 12px; line-height: 1.75; color: var(--ink-2); }
+.xp-info-sec.warn h3 { color: var(--cinnabar); }
+
+@media (max-width: 359px) {
+  .xp-row2, .xp-row3 { grid-template-columns: 1fr; }
+  .xp-row { grid-template-columns: 56px 1fr 46px 18px; }
+  .xp-aspect { grid-template-columns: 1fr auto 1fr 40px; }
+}
