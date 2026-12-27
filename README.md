@@ -4,6 +4,19 @@
 
 鲸鱼娘主题视觉，角色形象来自开源资产库 [TreapGoGo/deepseek-whale-girl](https://github.com/TreapGoGo/deepseek-whale-girl)。
 
+## 界面一览
+
+<p>
+  <img src="肥鱼玄玄-截图/01-首页.png" width="200" alt="首页">
+  <img src="肥鱼玄玄-截图/50-六爻.png" width="200" alt="肥鱼六爻">
+  <img src="肥鱼玄玄-截图/51-择日.png" width="200" alt="肥鱼择日">
+  <img src="肥鱼玄玄-截图/52-星盘.png" width="200" alt="肥鱼星盘">
+  <img src="肥鱼玄玄-截图/53-提示词工具.png" width="200" alt="提示词工具">
+  <img src="肥鱼玄玄-截图/54-人物库.png" width="200" alt="人物库">
+</p>
+
+更多截图见 [肥鱼玄玄-截图/](肥鱼玄玄-截图/)。
+
 ## 功能
 
 - **肥鱼六爻**：如实记录式六爻起卦排卦，口径设置、历史记录、提问人管理
